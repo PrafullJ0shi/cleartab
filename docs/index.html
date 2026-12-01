@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cleartab</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Gabarito:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img class="logo" src="./assets/logo.svg" width="48" height="48" alt="cleartab logo">
+      <div>
+        <h1>cleartab</h1>
+        <p class="lead">A shared tab for a group. Record expenses, see who owes whom, and settle a share. On this public page the ledger stays in your browser. Pi Sign-in and sandbox payments need Pi Browser or the official sandbox, and a Server API Key that is not present here.</p>
+      </div>
+    </header>
+
+    <p class="mode" id="mode">This is the public demo (PiNet-style web path). Payments are mock until the Developer Web Console is configured.</p>
+
+    <section>
+      <h2>The group</h2>
+      <label>Tab name <input id="tab-name" value="Weekend food"></label>
+      <form id="add-member">
+        <label>Add a member <input name="member" required placeholder="Name"></label>
+        <button type="submit">Add</button>
+      </form>
+      <ul id="members" class="list"></ul>
+    </section>
+
+    <section>
+      <h2>Expenses</h2>
+      <form id="add-expense">
+        <label>Payer
+          <select name="payer" id="payer" required></select>
+        </label>
+        <label>Amount, Pi <input name="amount" inputmode="decimal" placeholder="3" required></label>
+        <label>Note <input name="note" placeholder="Groceries"></label>
+        <button type="submit">Add expense</button>
+      </form>
+      <ul id="expenses" class="list"></ul>
+    </section>
+
+    <section>
+      <h2>Who owes whom</h2>
+      <div id="summary"></div>
+    </section>
+
+    <section>
+      <h2>Pi Sign-in and a mock settlement</h2>
+      <p id="auth-status">Not signed in. On this page, sign-in is a local demo identity, not a live Pi session.</p>
+      <button type="button" id="sign-in">Demo sign-in</button>
+      <button type="button" id="settle" disabled>Settle first share (mock)</button>
+      <p id="settle-status"></p>
+    </section>
+
+    <p class="foot"><a href="./privacy.html">Privacy policy</a></p>
+  </main>
+  <script src="./balances.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
