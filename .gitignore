@@ -1,0 +1,6 @@
+node_modules/
+.env
+*.priv
+secrets/
+.DS_Store
+data/local-tabs.json

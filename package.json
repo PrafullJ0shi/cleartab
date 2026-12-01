@@ -1,0 +1,11 @@
+{
+  "name": "cleartab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A shared tab for a group, with Pi Sign-in and a sandbox settlement path.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/balances.test.js",
+    "start": "node scripts/serve.js"
+  }
+}
